@@ -13,7 +13,7 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
-    "outDir": "./dist",
+    "outDir": "./dist/cjs",
     "rootDir": "./src"
   },
   "include": ["src/**/*"],
