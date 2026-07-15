@@ -1,0 +1,38 @@
+{
+  "name": "paymanator",
+  "version": "0.1.0",
+  "description": "Official Node.js SDK for the Paymanator payment orchestration API",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "paymanator",
+    "payments",
+    "subscriptions",
+    "invoices",
+    "payment-gateway",
+    "sdk"
+  ],
+  "author": "Codebrew <dev@codebrew.co>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codebrew-co/paymanator-node.git"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "dependencies": {
+    "axios": "^1.7.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}
