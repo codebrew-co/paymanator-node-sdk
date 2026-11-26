@@ -19,11 +19,30 @@ export enum PaymanatorEventType {
   SUBSCRIPTION_CYCLE_SUCCEEDED = 'subscription.cycle_succeeded',
   SUBSCRIPTION_CYCLE_FAILED = 'subscription.cycle_failed',
   SUBSCRIPTION_CYCLE_RETRYING = 'subscription.cycle_retrying',
+  // Payment failure linked to a subscription (delivered only to opted-in products)
+  SUBSCRIPTION_PAYMENT_FAILED = 'subscription.payment_failed',
 
   // Payment method events
   PAYMENT_METHOD_ACTIVATED = 'payment_method.activated',
 
   // Catch-all
+  UNKNOWN = 'unknown',
+}
+
+/**
+ * Normalized payment failure reason. Values are stable and additive-only.
+ */
+export enum PaymentFailureReason {
+  INSUFFICIENT_FUNDS = 'insufficient_funds',
+  CARD_DECLINED = 'card_declined',
+  CARD_EXPIRED = 'card_expired',
+  CARD_BLOCKED_OR_INACTIVE = 'card_blocked_or_inactive',
+  INVALID_CARD_DETAILS = 'invalid_card_details',
+  AUTHENTICATION_FAILED = 'authentication_failed',
+  LIMIT_EXCEEDED = 'limit_exceeded',
+  CUSTOMER_DECLINED = 'customer_declined',
+  ISSUER_UNAVAILABLE = 'issuer_unavailable',
+  PROVIDER_ERROR = 'provider_error',
   UNKNOWN = 'unknown',
 }
 
@@ -41,7 +60,10 @@ export interface WebhookEventData {
   cycleNumber?: number;
   attemptCount?: number;
   failureCode?: string;
+  failureReason?: PaymentFailureReason;
   failureMessage?: string;
+  /** ISO timestamp of the next provider retry, when known */
+  nextRetryAt?: string;
   paymentLinkUrl?: string;
   providerSubscriptionId?: string;
   providerInvoiceId?: string;
