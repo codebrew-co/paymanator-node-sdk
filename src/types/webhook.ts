@@ -66,6 +66,7 @@ export interface WebhookEventData {
   nextRetryAt?: string;
   paymentLinkUrl?: string;
   providerSubscriptionId?: string;
+  providerCycleId?: string;
   providerInvoiceId?: string;
   providerCustomerId?: string;
 }

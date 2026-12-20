@@ -194,6 +194,10 @@ const sub = await paymanator.subscriptions.get('subscription-uuid');
 
 // Cancel a subscription
 const cancelled = await paymanator.subscriptions.cancel('subscription-uuid');
+
+// Force a payment attempt on a failed cycle (charges the saved payment method once; never auto-retried)
+const result = await paymanator.subscriptions.retryCycle('subscription-uuid', 'cycle-id');
+// result.status === 'attempt_started'
 ```
 
 **Create parameters:**

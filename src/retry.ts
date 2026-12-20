@@ -25,6 +25,13 @@ export const DEFAULT_RETRY_CONFIG: RetryConfig = {
   retryableStatusCodes: [408, 429, 500, 502, 503, 504],
 };
 
+declare module 'axios' {
+  interface AxiosRequestConfig {
+    /** When true, the retry interceptor never retries this request. */
+    noRetry?: boolean;
+  }
+}
+
 /** Extended config interface to track retry state on requests. */
 interface RetryableRequestConfig extends InternalAxiosRequestConfig {
   __retryCount?: number;
@@ -49,6 +56,10 @@ export function attachRetryInterceptor(
     const axiosConfig = error.config as RetryableRequestConfig | undefined;
 
     if (!axiosConfig) {
+      return Promise.reject(error);
+    }
+
+    if (axiosConfig.noRetry) {
       return Promise.reject(error);
     }
 

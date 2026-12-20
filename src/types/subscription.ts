@@ -48,3 +48,10 @@ export interface Subscription {
   createdAt: string;
   updatedAt: string;
 }
+
+/** Result of forcing a payment attempt on a failed billing cycle. */
+export interface RetryCycleResult {
+  subscriptionUuid: string;
+  cycleId: string;
+  status: 'attempt_started';
+}

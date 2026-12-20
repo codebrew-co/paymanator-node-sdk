@@ -1,5 +1,5 @@
 import { AxiosInstance } from 'axios';
-import { CreateSubscriptionParams, Subscription } from '../types';
+import { CreateSubscriptionParams, RetryCycleResult, Subscription } from '../types';
 
 /**
  * Subscriptions resource — manages recurring payment subscriptions.
@@ -67,6 +67,23 @@ export class SubscriptionsResource {
   async cancel(uuid: string): Promise<Subscription> {
     const response = await this.http.delete<Subscription>(
       `/v1/api/subscriptions/${uuid}`,
+    );
+    return response.data;
+  }
+
+  /**
+   * Forces a payment attempt on a failed billing cycle. Charges the saved
+   * payment method once. Never retried automatically by the SDK.
+   *
+   * @param {string} uuid - The subscription UUID.
+   * @param {string} cycleId - The provider cycle ID (from `data.providerCycleId` on cycle webhooks).
+   * @returns {Promise<RetryCycleResult>} Confirmation that the attempt started.
+   */
+  async retryCycle(uuid: string, cycleId: string): Promise<RetryCycleResult> {
+    const response = await this.http.post<RetryCycleResult>(
+      `/v1/api/subscriptions/${encodeURIComponent(uuid)}/retry-cycle`,
+      { cycleId },
+      { noRetry: true },
     );
     return response.data;
   }
