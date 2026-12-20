@@ -1,6 +1,9 @@
 /**
  * Request payload for creating an invoice.
  */
+/** Provider-neutral payment method categories that can be hidden on checkout. */
+export type PaymentMethod = 'gcash';
+
 export interface CreateInvoiceParams {
   amount: number;
   currency?: string;
@@ -10,6 +13,8 @@ export interface CreateInvoiceParams {
   successRedirectUrl?: string;
   failureRedirectUrl?: string;
   expirySeconds?: number;
+  /** Payment methods to hide on the hosted checkout. Omit for provider defaults. */
+  excludedPaymentMethods?: PaymentMethod[];
   metadata?: Record<string, any>;
 }
 
